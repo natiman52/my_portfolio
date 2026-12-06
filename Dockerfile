@@ -12,9 +12,8 @@ COPY docker/entrypoint.sh /entrypoint.sh
 COPY . .
 RUN sed -i 's/\r$//' /entrypoint.sh \
     && chmod +x /entrypoint.sh \
-    && mkdir -p /var/www/natiman.dev/static /var/www/natiman.dev/media \
-    && DJANGO_STATIC_ROOT=/var/www/natiman.dev/static \
-       DJANGO_MEDIA_ROOT=/var/www/natiman.dev/media \
+    && mkdir -p /var/www/natiman.dev/staticfiles  \
+    && DJANGO_STATIC_ROOT=/var/www/natiman.dev/staticfiles \
        DJANGO_STATICFILES_STORAGE=whitenoise.storage.CompressedStaticFilesStorage \
        python manage.py collectstatic --noinput
 

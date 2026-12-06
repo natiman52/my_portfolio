@@ -10,10 +10,10 @@ services:
       DJANGO_CSRF_TRUSTED_ORIGINS: "${DJANGO_CSRF_TRUSTED_ORIGINS:-http://localhost:8000}"
       DJANGO_COLLECTSTATIC: "1"
       DJANGO_STATIC_ROOT: /var/www/natiman.dev/staticfiles
-      DJANGO_MEDIA_ROOT: /var/www/natiman.dev/media
+      DJANGO_MEDIA_ROOT: /var/www/natiman.dev/mediafiles
       DJANGO_STATICFILES_STORAGE: whitenoise.storage.CompressedStaticFilesStorage
     volumes:
       - ./db.sqlite3:/app/db.sqlite3
-      - /var/www/natiman.dev/static:/var/www/natiman.dev/static
-      - /var/www/natiman.dev/media:/var/www/natiman.dev/media
+      - /var/www/natiman.dev/staticfiles:/var/www/natiman.dev/staticfiles
+      - /var/www/natiman.dev/mediafiles:/var/www/natiman.dev/mediafiles
     restart: unless-stopped
