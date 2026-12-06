@@ -8,14 +8,12 @@ services:
       DJANGO_SECRET_KEY: "${DJANGO_SECRET_KEY:-replace-with-a-long-random-string}"
       DJANGO_ALLOWED_HOSTS: "${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1}"
       DJANGO_CSRF_TRUSTED_ORIGINS: "${DJANGO_CSRF_TRUSTED_ORIGINS:-http://localhost:8000}"
-      SQLITE_PATH: /data/db.sqlite3
       DJANGO_COLLECTSTATIC: "1"
+      DJANGO_STATIC_ROOT: /var/www/natiman.dev/static
+      DJANGO_MEDIA_ROOT: /var/www/natiman.dev/media
       DJANGO_STATICFILES_STORAGE: whitenoise.storage.CompressedStaticFilesStorage
     volumes:
-      - db_data:/data
-      - media_data:/app/mediafiles
+      - ./db.sqlite3:/app/db.sqlite3
+      - /var/www/natiman.dev/static:/var/www/natiman.dev/static
+      - /var/www/natiman.dev/media:/var/www/natiman.dev/media
     restart: unless-stopped
-
-volumes:
-  db_data:
-  media_data:

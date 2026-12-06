@@ -1,9 +1,15 @@
 #!/bin/sh
 set -eu
 
-if [ -n "${SQLITE_PATH:-}" ] && [ ! -f "$SQLITE_PATH" ] && [ -f /app/db.sqlite3 ]; then
-  mkdir -p "$(dirname "$SQLITE_PATH")"
-  cp /app/db.sqlite3 "$SQLITE_PATH"
+if [ -n "${DJANGO_STATIC_ROOT:-}" ]; then
+  mkdir -p "$DJANGO_STATIC_ROOT"
+fi
+
+if [ -n "${DJANGO_MEDIA_ROOT:-}" ] && [ "$DJANGO_MEDIA_ROOT" != "/app/mediafiles" ]; then
+  mkdir -p "$DJANGO_MEDIA_ROOT"
+  if [ -z "$(ls -A "$DJANGO_MEDIA_ROOT")" ] && [ -d /app/mediafiles ]; then
+    cp -a /app/mediafiles/. "$DJANGO_MEDIA_ROOT/"
+  fi
 fi
 
 python manage.py migrate --noinput

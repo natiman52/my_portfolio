@@ -138,8 +138,8 @@ STATICFILES_DIRS = [
     Path.joinpath(BASE_DIR,"dist/static"),
 
 ]
-STATIC_ROOT = Path.joinpath(BASE_DIR,"staticfiles")
-MEDIA_ROOT = Path.joinpath(BASE_DIR,"mediafiles")
+STATIC_ROOT = Path(os.environ.get("DJANGO_STATIC_ROOT", str(BASE_DIR / "staticfiles")))
+MEDIA_ROOT = Path(os.environ.get("DJANGO_MEDIA_ROOT", str(BASE_DIR / "mediafiles")))
 MEDIA_URL =  "media/"
 
 STATICFILES_STORAGE = os.environ.get(
