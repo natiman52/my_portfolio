@@ -1,0 +1,21 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8002:8000"
+    environment:
+      DJANGO_DEBUG: "0"
+      DJANGO_SECRET_KEY: "${DJANGO_SECRET_KEY:-replace-with-a-long-random-string}"
+      DJANGO_ALLOWED_HOSTS: "${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1}"
+      DJANGO_CSRF_TRUSTED_ORIGINS: "${DJANGO_CSRF_TRUSTED_ORIGINS:-http://localhost:8000}"
+      SQLITE_PATH: /data/db.sqlite3
+      DJANGO_COLLECTSTATIC: "1"
+      DJANGO_STATICFILES_STORAGE: whitenoise.storage.CompressedStaticFilesStorage
+    volumes:
+      - db_data:/data
+      - media_data:/app/mediafiles
+    restart: unless-stopped
+
+volumes:
+  db_data:
+  media_data:
