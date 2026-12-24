@@ -3,7 +3,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 from django.middleware.csrf import get_token
 
-from .models import About, Brand, Category, Experience, Mockup, Skill, Testimonal, Work
+from .models import About, Brand, Category, Experience, Mockup, Skill, Tag, Testimonal, Work
 from .serializer import (
     AboutSerailizer,
     BrandSerializer,
@@ -11,6 +11,7 @@ from .serializer import (
     ContactSerializer,
     MockupSerializer,
     SkillsSerializer,
+    TagSerializer,
     TestimonalSerializer,
     WorkExperianceSerializer,
     WorkSerializer,
@@ -41,7 +42,7 @@ def AboutFetch(request):
 
 @api_view(["GET"])
 def WorkFetch(request):
-    queryset = Work.objects.prefetch_related("categories").all()
+    queryset = Work.objects.prefetch_related("categories", "tags").all()
     data = _serialize(WorkSerializer, queryset, request)
     return Response(data.data)
 
@@ -73,6 +74,12 @@ def TestimonialFetch(request):
 @api_view(["GET"])
 def CategoryFetch(request):
     data = _serialize(CategorySerializer, Category.objects.all(), request)
+    return Response(data.data)
+
+
+@api_view(["GET"])
+def TagFetch(request):
+    data = _serialize(TagSerializer, Tag.objects.all(), request)
     return Response(data.data)
 
 

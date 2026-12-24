@@ -8,6 +8,7 @@ from .views import (
     MockupFetch,
     PostContact,
     SkiilFetch,
+    TagFetch,
     TestimonialFetch,
     WorkExperienceFetch,
     WorkFetch,
@@ -24,6 +25,7 @@ urlpatterns = [
     path("brand/", BrandFetch),
     path("testimonial/", TestimonialFetch),
     path("category/", CategoryFetch),
+    path("tag/", TagFetch),
     path("mockup/", MockupFetch),
     path("contact/", PostContact.as_view()),
 ]

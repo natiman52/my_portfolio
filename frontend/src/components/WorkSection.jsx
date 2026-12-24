@@ -123,12 +123,12 @@ export function WorkCard({ work }) {
         <div className="mt-4 h-px w-14 bg-[#F4C430]" />
         <p className="mt-5 text-base leading-7 text-[#E6E0F0]">{work.description}</p>
         <div className="mt-4 flex flex-wrap gap-2">
-          {work.categories?.map((category) => (
+          {work.tags?.map((tag) => (
             <span
-              key={category.id}
+              key={tag.id}
               className="rounded-full bg-[#FFE8A3] px-3 py-1 text-xs tracking-[0.14em] text-[#330072]"
             >
-              {category.name}
+              {tag.name}
             </span>
           ))}
         </div>

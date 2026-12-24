@@ -55,6 +55,22 @@ class Category(models.Model):
         return self.name
 
 
+class Tag(models.Model):
+    name = models.CharField(max_length=50, unique=True)
+    slug = models.SlugField(max_length=60, unique=True, blank=True)
+
+    class Meta:
+        ordering = ["name"]
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = slugify(self.name)
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return self.name
+
+
 class Mockup(models.Model):
     PLACEMENT_CHOICES = (
         ("hero", "Hero"),
@@ -88,6 +104,7 @@ class Work(models.Model):
     codeLink = models.URLField(max_length=250)
     image = models.ImageField(upload_to="work/")
     categories = models.ManyToManyField(Category, related_name="works", blank=True)
+    tags = models.ManyToManyField(Tag, related_name="works", blank=True)
 
     def __str__(self):
         return self.title

@@ -8,6 +8,7 @@ from .models import (
     Experience,
     Mockup,
     Skill,
+    Tag,
     Testimonal,
     Work,
     WorkExperience,
@@ -30,7 +31,7 @@ admin.site.register(WorkExperience, AdminWorkExperience)
 
 class AdminWorks(admin.ModelAdmin):
     list_display = ["title", "projectLink"]
-    filter_horizontal = ["categories"]
+    filter_horizontal = ["categories", "tags"]
     search_fields = ["title", "description"]
 
 
@@ -78,6 +79,15 @@ class AdminCategory(admin.ModelAdmin):
 
 
 admin.site.register(Category, AdminCategory)
+
+
+class AdminTag(admin.ModelAdmin):
+    list_display = ["name", "slug"]
+    prepopulated_fields = {"slug": ("name",)}
+    search_fields = ["name"]
+
+
+admin.site.register(Tag, AdminTag)
 
 
 class AdminMockup(admin.ModelAdmin):

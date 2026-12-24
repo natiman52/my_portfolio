@@ -8,6 +8,7 @@ from .models import (
     Experience,
     Mockup,
     Skill,
+    Tag,
     Testimonal,
     Work,
 )
@@ -35,6 +36,12 @@ class CategorySerializer(ModelSerializer):
         fields = ["id", "name", "slug"]
 
 
+class TagSerializer(ModelSerializer):
+    class Meta:
+        model = Tag
+        fields = ["id", "name", "slug"]
+
+
 class MockupSerializer(ModelSerializer):
     image = ImageField(max_length=None, use_url=True, allow_null=True, required=False)
 
@@ -46,6 +53,7 @@ class MockupSerializer(ModelSerializer):
 class WorkSerializer(ModelSerializer):
     image = ImageField(max_length=None, use_url=True, allow_null=True, required=False)
     categories = CategorySerializer(many=True, read_only=True)
+    tags = TagSerializer(many=True, read_only=True)
 
     class Meta:
         model = Work
