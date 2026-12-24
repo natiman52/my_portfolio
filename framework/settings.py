@@ -38,9 +38,19 @@ ALLOWED_HOSTS = [
     if host.strip()
 ]
 
+def _with_scheme(origin):
+    origin = origin.strip()
+    if origin and "://" not in origin:
+        return f"https://{origin}" if origin not in {"localhost", "127.0.0.1"} else f"http://{origin}"
+    return origin
+
+
 CSRF_TRUSTED_ORIGINS = [
-    origin.strip()
-    for origin in os.environ.get("DJANGO_CSRF_TRUSTED_ORIGINS", "natiman.dev,localhost,127.0.0.1").split(",")
+    _with_scheme(origin)
+    for origin in os.environ.get(
+        "DJANGO_CSRF_TRUSTED_ORIGINS",
+        "http://localhost:8000,http://127.0.0.1:8000,http://localhost:8001,http://127.0.0.1:8001,http://localhost:5173,http://127.0.0.1:5173,https://natiman.dev",
+    ).split(",")
     if origin.strip()
 ]
 
@@ -53,14 +63,15 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     "Api",
     "rest_framework",
+    "corsheaders",
 ]
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+    "corsheaders.middleware.CorsMiddleware",
     "django.middleware.common.CommonMiddleware",
-    'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
@@ -134,10 +145,10 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/4.2/howto/static-files/
 
 STATIC_URL = 'static/'
-STATICFILES_DIRS = [
-    Path.joinpath(BASE_DIR,"dist/static"),
-
-]
+STATICFILES_DIRS = []
+_DIST_STATIC = Path.joinpath(BASE_DIR, "dist/static")
+if _DIST_STATIC.exists():
+    STATICFILES_DIRS.append(_DIST_STATIC)
 STATIC_ROOT = Path(os.environ.get("DJANGO_STATIC_ROOT", str(BASE_DIR / "staticfiles")))
 MEDIA_ROOT = Path(os.environ.get("DJANGO_MEDIA_ROOT", str(BASE_DIR / "mediafiles")))
 MEDIA_URL =  "media/"
@@ -146,6 +157,16 @@ STATICFILES_STORAGE = os.environ.get(
     "DJANGO_STATICFILES_STORAGE",
     "whitenoise.storage.CompressedStaticFilesStorage",
 )
+
+CORS_ALLOWED_ORIGINS = [
+    origin.strip()
+    for origin in os.environ.get(
+        "DJANGO_CORS_ALLOWED_ORIGINS",
+        "http://localhost:5173,http://127.0.0.1:5173,http://localhost:8000,http://127.0.0.1:8000,http://localhost:8001,http://127.0.0.1:8001",
+    ).split(",")
+    if origin.strip()
+]
+CORS_ALLOW_CREDENTIALS = True
 # Default primary key field type
 # https://docs.djangoproject.com/en/4.2/ref/settings/#default-auto-field
 

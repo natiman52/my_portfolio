@@ -5,3 +5,7 @@ __pycache__
 staticfiles
 .git
 .env
+frontend/node_modules
+node_modules
+dist
+frontend/dist
