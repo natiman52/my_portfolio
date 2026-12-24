@@ -11,7 +11,7 @@ if [ -n "${DJANGO_MEDIA_ROOT:-}" ] && [ "$DJANGO_MEDIA_ROOT" != "/app/mediafiles
     cp -a /app/mediafiles/. "$DJANGO_MEDIA_ROOT/"
   fi
 fi
-
+python manage.py makemigrations --noinput
 python manage.py migrate --noinput
 python manage.py seed_mockups
 
