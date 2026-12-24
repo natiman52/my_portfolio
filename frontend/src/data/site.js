@@ -1,10 +1,10 @@
 export const SITE = {
   name: 'Natnael Yazachew',
   shortName: 'NY',
-  role: 'Full Stack Developer',
-  title: 'Natnael Yazachew — Full Stack Developer',
+  role: 'Full-Stack & SaaS Developer',
+  title: 'Natnael Yazachew — Full Stack & SaaS Developer',
   description:
-    'Natnael Yazachew designs and builds digital experiences, scalable systems, and elegant solutions that drive impact.',
+    'Natnael Yazachew is a Full-Stack & SaaS Developer based in Addis Ababa, Ethiopia, building production web applications, REST APIs, Telegram Mini Apps, and ERP systems with Python, Django, React, Next.js, MySQL, and Docker.',
   email: 'natnealyaza23@gmail.com',
   github: 'https://github.com/natiman52',
   url: 'https://natiman.dev',

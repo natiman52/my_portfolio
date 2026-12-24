@@ -20,6 +20,7 @@ export default function SkillsCarousel({ skills = [] }) {
   return (
     <section className="px-5 py-10 md:px-8">
       <div className="mx-auto max-w-6xl">
+        <h2 className="sr-only">Skills and Technologies</h2>
         <div className="section-rule">
           <span>SKILLS & TECHNOLOGIES</span>
         </div>

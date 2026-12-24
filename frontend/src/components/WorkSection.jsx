@@ -3,7 +3,7 @@ import { FaGithub } from 'react-icons/fa'
 import { HiOutlineExternalLink } from 'react-icons/hi'
 import LazyImage from './LazyImage'
 
-export default function WorkSection({ works = [], categories = [], loading = false }) {
+export default function WorkSection({ works = [], categories = [], loading = false, error = '', onRetry }) {
   const [active, setActive] = useState('all')
   const orderedCategories = useMemo(() => {
     const order = ['web', 'design', 'systems']
@@ -52,6 +52,19 @@ export default function WorkSection({ works = [], categories = [], loading = fal
         <div className="mt-10 space-y-8">
           {loading ? (
             <div className="h-80 animate-pulse rounded-[28px] bg-[#29005C]" />
+          ) : error && works.length === 0 ? (
+            <div className="rounded-[28px] border border-[#5C2E9A] bg-[#29005C] px-6 py-12 text-center text-[#E6E0F0]">
+              <p>{error}</p>
+              {onRetry ? (
+                <button
+                  type="button"
+                  onClick={onRetry}
+                  className="mt-4 rounded-full bg-[#F4C430] px-5 py-2 text-xs tracking-[0.18em] text-[#2D2A33] transition hover:bg-[#FFE8A3]"
+                >
+                  RETRY
+                </button>
+              ) : null}
+            </div>
           ) : filtered.length === 0 ? (
             <p className="rounded-[28px] border border-[#5C2E9A] bg-[#29005C] px-6 py-16 text-center text-[#E6E0F0]">
               No projects found in this category.
@@ -69,6 +82,8 @@ function FilterChip({ active, onClick, children }) {
   return (
     <button
       type="button"
+      role="tab"
+      aria-selected={active}
       onClick={onClick}
       className={`rounded-full px-5 py-2 text-sm transition ${
         active

@@ -4,7 +4,7 @@ import Seo from '../components/Seo'
 export default function NotFoundPage() {
   return (
     <div className="grid min-h-[60vh] place-items-center px-5 text-center">
-      <Seo title="Page not found" description="The page you requested does not exist." path="/404" />
+      <Seo title="Page not found" description="The page you requested does not exist." path="/404" noindex />
       <div>
         <p className="serif text-6xl text-[#F8F5FF]">404</p>
         <p className="mt-4 text-[#E6E0F0]">This page is not part of the portfolio.</p>

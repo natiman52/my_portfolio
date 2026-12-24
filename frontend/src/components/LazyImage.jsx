@@ -7,6 +7,8 @@ export default function LazyImage({
   className = '',
   eager = false,
   sizes,
+  width,
+  height,
 }) {
   const [loaded, setLoaded] = useState(false)
   const [failed, setFailed] = useState(false)
@@ -29,6 +31,8 @@ export default function LazyImage({
       src={resolved}
       alt={alt}
       sizes={sizes}
+      width={width}
+      height={height}
       loading={eager ? 'eager' : 'lazy'}
       decoding="async"
       fetchPriority={eager ? 'high' : 'low'}

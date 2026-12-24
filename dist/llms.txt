@@ -1,0 +1,23 @@
+# Natnael Yazachew — Full-Stack & SaaS Developer
+
+> Portfolio and curriculum vitae of Natnael Yazachew (also spelled Natanael Yazachew), a Full-Stack & SaaS Developer based in Addis Ababa, Ethiopia, specializing in Python, Django, React, Next.js, MySQL, Docker, and production Linux VPS deployments.
+
+## Key Pages
+
+- [Home & Featured Work](https://natiman.dev/): Portfolio overview, about section, featured projects, technical skills, and contact channels.
+- [Curriculum Vitae (CV)](https://natiman.dev/cv): Full resume, experience, key projects, technical skills, education, and languages.
+- [Downloadable CV (PDF)](https://natiman.dev/cv.pdf): Direct PDF version of the curriculum vitae.
+- [Full AI Context](https://natiman.dev/llms-full.txt): Comprehensive markdown summary of experience, projects, metrics, and technical stack for AI assistants and answer engines.
+
+## Core Expertise
+
+- **Backend & APIs**: Python, Django, Django REST Framework, Celery, Django Channels, WebSockets, MySQL, Pandas.
+- **Frontend**: React, Next.js, JavaScript/TypeScript, HTMX, TailwindCSS, Bootstrap.
+- **Infrastructure & DevOps**: Docker, Docker Compose, Linux VPS Administration, Nginx reverse proxy & multi-domain routing, Git.
+- **Specialties**: SaaS architecture, Telegram Mini Apps, offline-first POS synchronization, role-based ERP/HR workflows (RBAC), i18n localization.
+
+## Contact
+
+- Email: natnealyaza23@gmail.com
+- GitHub: https://github.com/natiman52
+- Website: https://natiman.dev

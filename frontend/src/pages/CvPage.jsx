@@ -6,9 +6,29 @@ export default function CvPage() {
   return (
     <div className="px-4 py-8 md:px-8">
       <Seo
-        title="CV"
-        description={`Curriculum vitae for ${SITE.name}, ${SITE.role}.`}
+        title="Curriculum Vitae"
+        description={`Curriculum vitae for ${SITE.name}, ${SITE.role} based in ${CV.location}. ${CV.summary}`}
         path="/cv"
+        type="profile"
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'ProfilePage',
+              '@id': `${SITE.url}/cv#webpage`,
+              url: `${SITE.url}/cv`,
+              name: `Curriculum Vitae | ${SITE.name}`,
+              mainEntity: { '@id': `${SITE.url}/#person` },
+            },
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+                { '@type': 'ListItem', position: 2, name: 'CV', item: `${SITE.url}/cv` },
+              ],
+            },
+          ],
+        }}
       />
       <div className="mx-auto max-w-4xl">
         <div className="mb-6 flex justify-end">
