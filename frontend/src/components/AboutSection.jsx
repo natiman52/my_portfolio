@@ -13,12 +13,20 @@ const POSITIONS = [
   'left-[66%] top-[70%] w-[30%] -rotate-6',
 ]
 
+function sortByOrder(items = []) {
+  return [...items].sort((a, b) => {
+    const orderDiff = (Number(a.order) || 0) - (Number(b.order) || 0)
+    if (orderDiff !== 0) return orderDiff
+    return (Number(a.id) || 0) - (Number(b.id) || 0)
+  })
+}
+
 export default function AboutSection({ about = [], mockups = [], compact = false }) {
   const body = ABOUT_COPY.body
-  const cards = mockups.slice(0, 9)
+  const cards = sortByOrder(mockups).slice(0, 9)
 
   return (
-    <section id="about" className={`px-5 py-16 md:px-8 ${compact ? 'md:py-20' : 'md:py-28'}`}>
+    <section id="about" className={`px-5 py-10 md:px-8 ${compact ? 'md:py-20 ' : 'md:py-20 '}`}>
       <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
           <p className="text-xs tracking-[0.32em] text-[#F8F5FF]">{ABOUT_COPY.eyebrow}</p>
@@ -47,37 +55,25 @@ export default function AboutSection({ about = [], mockups = [], compact = false
           </a>
         </div>
 
-        <div className="relative">
+        <div className="relative hidden lg:block">
           {cards.length === 0 ? (
             <div className="grid min-h-[280px] place-items-center rounded-3xl border border-[#E6E0F0] bg-white text-sm text-[#7A7385]">
               Mockups will appear here once they are added.
             </div>
           ) : (
-            <>
-              <div className="grid grid-cols-2 gap-3 lg:hidden">
-                {cards.map((card) => (
-                  <article
-                    key={card.id}
-                    className="overflow-hidden rounded-xl border border-[#E6E0F0] bg-white"
-                  >
-                    <LazyImage src={card.image} alt={card.title} className="h-28 w-full object-cover" />
-                  </article>
-                ))}
-              </div>
-              <div className="relative hidden min-h-[560px] lg:block">
-                {cards.map((card, index) => (
-                  <article
-                    key={card.id}
-                    className={`collage-card absolute overflow-hidden rounded-xl border border-[#E6E0F0] bg-white shadow-2xl ${POSITIONS[index]}`}
-                  >
-                    <LazyImage src={card.image} alt={card.title} className="h-36 w-full object-cover" />
-                  </article>
-                ))}
-                <span className="absolute right-[8%] top-[28%] text-2xl text-[#F4C430]" aria-hidden="true">
-                  ✦
-                </span>
-              </div>
-            </>
+            <div className="relative min-h-[560px]">
+              {cards.map((card, index) => (
+                <article
+                  key={card.id}
+                  className={`collage-card absolute overflow-hidden rounded-xl border border-[#E6E0F0] bg-white shadow-2xl ${POSITIONS[index]}`}
+                >
+                  <LazyImage src={card.image} alt={card.title} className="h-36 w-full object-cover" />
+                </article>
+              ))}
+              <span className="absolute right-[8%] top-[28%] text-2xl text-[#F4C430]" aria-hidden="true">
+                ✦
+              </span>
+            </div>
           )}
         </div>
       </div>

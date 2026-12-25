@@ -85,7 +85,7 @@ def TagFetch(request):
 
 @api_view(["GET"])
 def MockupFetch(request):
-    queryset = Mockup.objects.all()
+    queryset = Mockup.objects.all().order_by("order", "id")
     placement = request.query_params.get("placement")
     if placement:
         queryset = queryset.filter(placement=placement)

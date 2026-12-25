@@ -3,6 +3,14 @@ import { clearApiCache, fetchPortfolio } from '../services/api'
 
 const PortfolioContext = createContext(null)
 
+function sortMockups(items = []) {
+  return [...items].sort((a, b) => {
+    const orderDiff = (Number(a.order) || 0) - (Number(b.order) || 0)
+    if (orderDiff !== 0) return orderDiff
+    return (Number(a.id) || 0) - (Number(b.id) || 0)
+  })
+}
+
 const EMPTY_DATA = {
   about: [],
   works: [],
@@ -47,8 +55,8 @@ export function PortfolioProvider({ children }) {
       error,
       ready,
       reload: () => load({ refresh: true }),
-      heroMockups: data.mockups.filter((item) => item.placement === 'hero'),
-      aboutMockups: data.mockups.filter((item) => item.placement === 'about'),
+      heroMockups: sortMockups(data.mockups.filter((item) => item.placement === 'hero')),
+      aboutMockups: sortMockups(data.mockups.filter((item) => item.placement === 'about')),
     }),
     [data, loading, error, ready, load],
   )

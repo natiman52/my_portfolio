@@ -92,8 +92,10 @@ admin.site.register(Tag, AdminTag)
 
 class AdminMockup(admin.ModelAdmin):
     list_display = ["title", "placement", "order", "is_featured"]
+    list_editable = ["order"]
     list_filter = ["placement", "is_featured"]
     search_fields = ["title", "subtitle"]
+    ordering = ["placement", "order", "id"]
 
 
 admin.site.register(Mockup, AdminMockup)

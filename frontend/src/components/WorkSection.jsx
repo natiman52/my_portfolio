@@ -20,7 +20,7 @@ export default function WorkSection({ works = [], categories = [], loading = fal
   }, [active, works])
 
   return (
-    <section id="work" className="px-5 py-16 md:px-8 md:py-24">
+    <section id="work" className="px-5 py-10 md:px-8 md:py-20">
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div>

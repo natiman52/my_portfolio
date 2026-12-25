@@ -87,7 +87,10 @@ class Mockup(models.Model):
     placement = models.CharField(
         max_length=20, choices=PLACEMENT_CHOICES, default="gallery"
     )
-    order = models.PositiveIntegerField(default=0)
+    order = models.PositiveIntegerField(
+        default=0,
+        help_text="Lower numbers appear first in the hero and about sections.",
+    )
     is_featured = models.BooleanField(default=True)
 
     class Meta:
