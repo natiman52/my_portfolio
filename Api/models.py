@@ -100,8 +100,8 @@ class Mockup(models.Model):
 class Work(models.Model):
     title = models.CharField(max_length=120)
     description = models.TextField()
-    projectLink = models.URLField(max_length=250)
-    codeLink = models.URLField(max_length=250)
+    projectLink = models.URLField(max_length=250,null=True,blank=True)
+    codeLink = models.URLField(max_length=250,null=True,blank=True)
     image = models.ImageField(upload_to="work/")
     categories = models.ManyToManyField(Category, related_name="works", blank=True)
     tags = models.ManyToManyField(Tag, related_name="works", blank=True)

@@ -143,7 +143,7 @@ export function WorkCard({ work }) {
               <FaGithub />
               GitHub
             </a>
-          ) : null}
+          ) : <p className='text-sm text-[#999999]'>No code link</p>}
           {work.projectLink ? (
             <a
               href={work.projectLink}
@@ -154,7 +154,7 @@ export function WorkCard({ work }) {
               <HiOutlineExternalLink />
               Live URL
             </a>
-          ) : null}
+          ) : <p className='text-sm text-[#999999]'>No live URL available</p>}
         </div>
       </div>
     </article>
